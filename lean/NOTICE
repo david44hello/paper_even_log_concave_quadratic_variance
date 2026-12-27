@@ -1,0 +1,13 @@
+Copyright (c) 2026 The Tau Ceti contributors.
+Only the four third-party Tau Ceti excerpts in SharpSlicing/External/TauCeti
+retain the Apache License, Version 2.0. The full text is in LICENSES/TauCeti.txt.
+
+The files reproduce selected declarations from the modules named in their
+headers. They come from the Tau Ceti dependency of the Google DeepMind formal
+papers repository at revision da9b15ab8c97.
+https://github.com/google-deepmind/formal-papers/tree/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8
+
+Changes include removing unused declarations, updating imports to the local
+paths and adapting the module headers for Lean 4.37.1. No other license in
+this package changes the terms of these files.

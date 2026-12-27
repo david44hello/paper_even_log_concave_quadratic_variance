@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SharpSlicing.theorem_1_1",
+    "SharpSlicing.theorem_1_2",
+    "SharpSlicing.corollary_1_3",
+    "SharpSlicing.corollary_1_4",
+    "SharpSlicing.theorem_6_1",
+    "SharpSlicing.corollary_6_2",
+    "SharpSlicing.theorem_6_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
