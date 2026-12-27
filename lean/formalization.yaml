@@ -1,0 +1,160 @@
+version: v0.4
+project:
+  name: "Equivalence of sharp slicing and its entropy form with equality cases, quadratic variance and the lift by eleven dimensions, given analytic inputs"
+  description: "Let X have an even log-concave probability density f in positive dimension n. Use its upper semicontinuous representative, natural logs and differential entropy h. For any such density g in dimension d write Phi(g) = d log 12 + log det Cov(g) - 2h(g) and G(g) = -Phi(g). For a body use its uniform law. Theorem 1.1 bounds the variance of a real symmetric quadratic form for isotropic X (identity covariance) by 5.49 times the trace of the square of its matrix. For every nonuniform law, normalized powers or a lift by one coordinate strictly increase Phi (Theorem 1.2). In every sufficiently large dimension some origin-symmetric convex body gives a strict increase, with a threshold that can depend on f (Corollary 1.3). Sharp slicing for origin-symmetric convex bodies and its entropy form for these laws, each over all positive dimensions with its equality cases, are equivalent (Corollary 1.4). Neither conjecture is resolved here. Set V(x) = log f(0) - log f(x) on the positive set, U = V(X), m = E[U] and v = Var(U). Theorem 6.1 gives an origin-symmetric convex body B in dimension n+11 with G(f) - G(B) at least c times (m/n + log(1+v)) for a universal c > 0. The geometric inequality for origin-symmetric convex bodies in dimension n+11 implies the entropy inequality in dimension n, strictly for nonuniform laws. Rigidity in dimension n+11 also gives the equality cases (Corollary 6.2). For every integer k at least 11 let R be independent gamma noise of shape k+1 and rate one. For a > 0, K(a) consists of pairs (x,z) in dimension n+k with f(x) > 0 and V(x) plus the maximum norm of z at most a. Theorem 6.3 gives G(f) - E[G(K(U+R))] at least (h(U+R) - h(R))/100. All seven use explicit hypotheses on Gaussian transport, approximation, Hermite calculus and weighted Sobolev approximation. The first four also use the negative Sobolev variance inequality. The last three use density of the generator range."
+  authors: [Dave Goel]
+  license: "All rights reserved"
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.FA, math.MG, math.PR]
+  msc2020: [52A23, 60E15, 52A40]
+sources:
+- title: "The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included"
+  authors: ["Dave Goel"]
+  id: "10.5281/zenodo.25664165"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25664165
+  relationship: formalizes
+  note: "Version 2, DOI 10.5281/zenodo.25677927. The seven compared results use this numbering."
+- title: "A simple proof of the Slicing Theorem via Gaussian transport"
+  authors: ["Christian Kipp","Emanuel Milman"]
+  id: "arXiv:2611.41211"
+  type: paper
+  location: https://arxiv.org/abs/2611.41211
+  relationship: other
+  note: "2026 preprint. KippMilman uses Section 2, Lemma 2.2 and Appendix A.1 for smooth transport, the differentiated equation and Jacobian derivative integrability. Lean proves the compact identity and uniqueness. KippMilmanApprox uses Appendix A.2. All seven statements use this background. The paper also discusses the approximation and the derivative integrability."
+- title: "Stein's method on Wiener chaos"
+  authors: ["Ivan Nourdin","Giovanni Peccati"]
+  id: "10.1007/s00440-008-0162-x"
+  type: paper
+  location: https://doi.org/10.1007/s00440-008-0162-x
+  relationship: other
+  note: "2009. GaussianCalculus in every statement uses the standard scalar Hermite identities and Mehler formula, including square-integrable extensions. See Section 2 and Remark 3.6 and the reading guide."
+- title: "Spectral gaps, symmetries and log-concave perturbations"
+  authors: ["Franck Barthe","Bo'az Klartag"]
+  id: "arXiv:1907.01823"
+  type: paper
+  location: https://arxiv.org/abs/1907.01823
+  relationship: other
+  note: "2019 preprint. Proposition 10 supplies BartheKlartag for Sections 1–5. WeightedSquare.bochner proves the compact formulas from the proof of that proposition. Proposition 27 supplies BartheKlartagDensity throughout. These compact formulas and smooth approximation are also discussed in the paper."
+- title: "The (B) conjecture for the Gaussian measure of dilates of symmetric convex sets and related problems"
+  authors: ["Dario Cordero-Erausquin","Matthieu Fradelizi","Bernard Maurey"]
+  id: "10.1016/j.jfa.2003.12.001"
+  type: paper
+  location: https://doi.org/10.1016/j.jfa.2003.12.001
+  relationship: other
+  note: "2004. Lemma 3 supplies GeneratorDense for Theorems 6.1, 6.3 and Corollary 6.2. Section 8 of the present paper also argues this density result."
+- title: "Entropy, slicing problem and functional Mahler's conjecture"
+  authors: ["Matthieu Fradelizi","Francisco Marín Sola"]
+  id: "arXiv:2406.07406"
+  type: paper
+  location: https://arxiv.org/abs/2406.07406
+  relationship: other
+  note: "2024 preprint. The limit of Lemma 5.1, formula (5.1), specialized to centered cubes of radius k, is proved in the library as CubeConvergence.cubeLimit for Corollaries 1.3 and 1.4. The paper also gives a proof using a different normalization."
+- title: "Logarithmically concave functions and sections of convex sets in R^n"
+  authors: ["Keith Ball"]
+  id: "10.4064/sm-88-1-69-84"
+  type: paper
+  location: https://doi.org/10.4064/sm-88-1-69-84
+  relationship: other
+  note: "1988. BallNorm.ballTheorem5 proves the case of Theorem 5 at p = n+2 for Theorem 6.1 and Corollary 6.2. The body is scaled as specified in the reading guide."
+- title: "The KLS constant is O(log^{1/4} n)"
+  authors: ["B. Letwin"]
+  id: "arXiv:2607.24164"
+  type: paper
+  location: https://arxiv.org/abs/2607.24164
+  relationship: other
+  note: "2026 preprint. The matrix change of variables following Section 2.2 is proved in the library."
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  relationship: builds-on
+  note: >-
+    Four shortened Tau Ceti modules on convexity, normed spaces and measure provide supporting lemmas.
+    NOTICE records the license and changes. The library proves the transport estimates, perturbation,
+    conditional comparison and quantitative lift from the stated hypotheses. KippMilman supplies the
+    existence, regularity, Hessian bounds and differentiated equation of the transport.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Equivalence of sharp slicing and its entropy form with equality cases, quadratic variance and the lift by eleven dimensions, given analytic inputs"
+  abstract: "Let X have an even log-concave probability density f in positive dimension n. Use its upper semicontinuous representative, natural logs and differential entropy h. For any such density g in dimension d write Phi(g) = d log 12 + log det Cov(g) - 2h(g) and G(g) = -Phi(g). For a body use its uniform law. Theorem 1.1 bounds the variance of a real symmetric quadratic form for isotropic X (identity covariance) by 5.49 times the trace of the square of its matrix. For every nonuniform law, normalized powers or a lift by one coordinate strictly increase Phi (Theorem 1.2). In every sufficiently large dimension some origin-symmetric convex body gives a strict increase, with a threshold that can depend on f (Corollary 1.3). Sharp slicing for origin-symmetric convex bodies and its entropy form for these laws, each over all positive dimensions with its equality cases, are equivalent (Corollary 1.4). Neither conjecture is resolved here. Set V(x) = log f(0) - log f(x) on the positive set, U = V(X), m = E[U] and v = Var(U). Theorem 6.1 gives an origin-symmetric convex body B in dimension n+11 with G(f) - G(B) at least c times (m/n + log(1+v)) for a universal c > 0. The geometric inequality for origin-symmetric convex bodies in dimension n+11 implies the entropy inequality in dimension n, strictly for nonuniform laws. Rigidity in dimension n+11 also gives the equality cases (Corollary 6.2). For every integer k at least 11 let R be independent gamma noise of shape k+1 and rate one. For a > 0, K(a) consists of pairs (x,z) in dimension n+k with f(x) > 0 and V(x) plus the maximum norm of z at most a. Theorem 6.3 gives G(f) - E[G(K(U+R))] at least (h(U+R) - h(R))/100. Each proof takes explicit hypotheses from the literature."
+status:
+  scope: >-
+    All seven main statements of version 2 are compared. They are conditional on the named hypotheses in
+    the statements. The supporting lemmas and illustrations are outside the comparison. The conclusions concern
+    positive dimensions, full-dimensional even log-concave probability densities in their upper semicontinuous
+    representatives and origin-symmetric compact convex bodies with nonempty interior. Historical comments are
+    outside the formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    Densities use the upper semicontinuous representative. Potential formulas are used on positive sets.
+    Use natural logs and differential entropy h. In dimension d let Phi(f) = d log 12 + log det Cov(f) - 2h(f), with gap G(f) = -Phi(f). A gain is the decrease in G, evaluated on the uniform law for a body.
+    For X with density f, put U = log f(0) - log f(X), m = E[U] and v = Var(U).
+    For independent gamma noise R of shape k+1 and rate one use I(1) = h(U+R) - h(R).
+    The transfer in Corollary 6.2 assumes the geometric inequality only in dimension n+11,
+    with rigidity there for its equality conclusion. Corollary 1.4 compares assertions over all positive dimensions.
+    Lean takes Jacobian derivative integrability, regular approximation, smooth Sobolev approximation and
+    generator range density from the named sources. The paper also argues these points.
+    The proof uses the integrated derivative at coefficient 1/100 directly. See WHAT_TO_READ.md for the
+    specialization of each external input and the alternative proofs of the intermediate estimates.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: SharpSlicing
+  statements:
+  - source: "Theorem 1.1. For every isotropic (identity covariance) upper semicontinuous even log-concave probability density in positive dimension and every real symmetric M, the variance of the quadratic form is at most 5.49 times the trace of the square of M. Given KippMilman, GaussianCalculus, BartheKlartag, BartheKlartagDensity and KippMilmanApprox."
+    lean: SharpSlicing.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2. Every nonuniform upper semicontinuous even log-concave probability density in positive dimension admits a strict increase of Phi. The statement gives the sign of the power perturbation when the derivative is nonzero and the one-coordinate law and marginal for every sufficiently small positive parameter at stationarity. Given KippMilman, GaussianCalculus, BartheKlartag, BartheKlartagDensity and KippMilmanApprox."
+    lean: SharpSlicing.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.3. For each nonuniform upper semicontinuous even log-concave probability density in positive dimension and every sufficiently large dimension there is an origin-symmetric convex body whose uniform law has strictly larger Phi. Given KippMilman, GaussianCalculus, BartheKlartag, BartheKlartagDensity and KippMilmanApprox."
+    lean: SharpSlicing.corollary_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.4. Sharp slicing for origin-symmetric convex bodies in all positive dimensions with equality on centered parallelepipeds alone is equivalent to the entropy inequality for upper semicontinuous even log-concave probability densities in all positive dimensions with equality exactly for uniform laws on such parallelepipeds. Given KippMilman, GaussianCalculus, BartheKlartag, BartheKlartagDensity and KippMilmanApprox."
+    lean: SharpSlicing.corollary_1_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1. For every upper semicontinuous even log-concave probability density in positive dimension n there is an origin-symmetric convex body in dimension n+11 with gap improvement at least c times the sum of m/n and log(1+v), for one absolute positive c. Given KippMilman, GaussianCalculus, BartheKlartagDensity, GeneratorDense and KippMilmanApprox."
+    lean: SharpSlicing.theorem_6_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 6.2. For positive n, the geometric inequality for origin-symmetric convex bodies in dimension n+11 implies the entropy inequality for upper semicontinuous even log-concave probability densities in dimension n, strictly for nonuniform laws. The equality classification additionally assumes rigidity in dimension n+11. Given KippMilman, GaussianCalculus, BartheKlartagDensity, GeneratorDense and KippMilmanApprox."
+    lean: SharpSlicing.corollary_6_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.3. For every upper semicontinuous even log-concave probability density in positive dimension and integer k at least 11, the expected gap improvement of the fiber at observation time one is at least I(1)/100 for independent gamma noise of shape k+1 and rate one. Given KippMilman, GaussianCalculus, BartheKlartagDensity, GeneratorDense and KippMilmanApprox."
+    lean: SharpSlicing.theorem_6_3
+    module: RegistryChallenge
+    status: proved
