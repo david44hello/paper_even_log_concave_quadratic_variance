@@ -1,0 +1,932 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{I}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\hs}[1]{\left\|#1\right\|_{\mathrm F}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_{\mathrm F}}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The sharp slicing conjecture and its entropy form]{The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 60E15, 52A40, 49Q22}
+\keywords{log-concave measures, quadratic forms, variance bounds, Kannan--Lov\'asz--Simonovits conjecture, slicing problem, isotropic constant, differential entropy, optimal transport, Stein kernels}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25664166}{December 26, 2026, 18:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/BFKVP.XRHML}{mathpreprints.org/BFKVP.XRHML}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that $\operatorname{Var}(X^{\mathsf T}MX)\le 5.49\,\operatorname{tr}M^2$ for every isotropic log-concave random vector $X$ in $\mathbb R^n$ with an even law and every real symmetric $n\times n$ matrix $M$.
+Letwin proved this bound with the constant $8$ for all isotropic log-concave laws, and $8$ is attained there by products of centered exponential laws. For even laws the products of symmetric exponential laws show that the constant cannot be smaller than $5$.
+We apply our bound to the slicing problem. Its sharp form for origin-symmetric convex bodies conjectures that the cube has the largest isotropic constant. Its entropy form conjectures that $\Phi(f)=n\log12+\log\det\operatorname{Cov}(f)-2h(f)\le0$ for every even log-concave probability density $f$ on $\mathbb R^n$, where $h$ is the differential entropy.
+For every nonuniform $f$, a normalized power $f^t$ or an explicit even log-concave density in one more dimension has a strictly larger value of $\Phi$. This argument needs a variance constant below $6$. We also prove that the geometric inequality in dimension $n+11$ alone implies the entropy inequality in dimension $n$, strictly for nonuniform densities. We construct an origin-symmetric convex body $B$ in $\mathbb R^{n+11}$ for which $\Phi(U_B)-\Phi(f)$ is at least an absolute positive constant times
+$(h(f)+\log\|f\|_\infty)/n+\log(1+\operatorname{Var}(\log f(X)))$, where $X$ has density $f$ and $U_B$ is uniform on $B$.
+Consequently the two conjectures, each stated in all dimensions and together with its equality cases, are equivalent. We prove neither of them.
+For the variance bound we estimate the Stein kernel that is obtained from the optimal transport of the Gaussian measure and the Ornstein--Uhlenbeck resolvent. The main new step tests the transport identity both with the fourth power of the derivative of the transport map and with a mixed matrix polynomial.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/BFKVP.XRHML}{mathpreprints.org/BFKVP.XRHML} and \href{https://github.com/david44hello/paper_even_log_concave_quadratic_variance/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 18:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25664166}{doi:10.5281/zenodo.25664166} (latest \href{https://doi.org/10.5281/zenodo.25664165}{25664165}) \textperiodcentered{} \href{https://github.com/david44hello/paper_even_log_concave_quadratic_variance/tree/v1}{GitHub v1}
+\item \textbf{2026-12-27, 06:50 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25677927}{doi:10.5281/zenodo.25677927} (latest \href{https://doi.org/10.5281/zenodo.25664165}{25664165}) \textperiodcentered{} \href{https://github.com/david44hello/paper_even_log_concave_quadratic_variance/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+A random vector $X$ in $\R^n$ with a density is log-concave if this density has the form $e^{-V}$ with $V$ convex and with values in $(-\infty,+\infty]$. It is isotropic if it is centered with covariance matrix $I$. The Kannan--Lov\'asz--Simonovits conjecture states that $\Var(F(X))\le C\,\E|\nabla F(X)|^2$ for all isotropic log-concave $X$ and all locally Lipschitz functions $F$, with a constant $C$ that depends neither on the law nor on the dimension, see \cite{Let} and the references there. Letwin \cite[Theorem 1.2]{Let} proved this for quadratic forms $F(x)=x^{\mathsf T}Mx$ with $C=2$. Since $\E|\nabla F(X)|^2=4\tr M^2$ for symmetric $M$, this means that
+\[
+ \Var(X^{\mathsf T}MX)\le 8\tr M^2 .
+\]
+Equality holds for $M=I$ when the coordinates of $X$ are independent centered exponential variables of variance one. A smaller constant therefore requires a further hypothesis on the law. We prove the bound with the constant $5.49$ for even laws, that is, laws invariant under $x\mapsto-x$, and we apply it to the slicing problem. There we show that a nonuniform even log-concave density, that is, one that is not uniform on a convex body, never maximizes the entropy functional over all dimensions. Our argument for this needs a constant below $6$.
+
+The trace and the Frobenius norm in this paper are unnormalized. All matrices are real.
+
+\begin{theorem}\label{th:var}
+Let $X$ be an isotropic log-concave random vector in $\R^n$, $n\ge1$, with an even law. For every real symmetric $n\times n$ matrix $M$,
+\begin{equation}\label{eq:var}
+ \Var(X^{\mathsf T} M X)\le 5.49\tr M^2.
+\end{equation}
+\end{theorem}
+
+In particular $\Var(|X|^2)\le 5.49n$. For the variance-one symmetric exponential law with density $2^{-1/2}\exp(-\sqrt2|x|)$, the second and fourth moments are $1$ and $6$. Its independent products give $\Var(|X|^2)=5n$. Thus the best constant in \eqref{eq:var} lies between $5$ and $5.49$.
+
+We follow Letwin \cite[\S 2.2]{Let} in the use of the negative Sobolev inequality of Barthe and Klartag \cite[Proposition 10]{BK} and in the change of variables absorbing $|M|=(M^2)^{1/2}$ into the law. To exploit evenness we construct a Stein kernel for this transformed law by Gaussian transport. This is the standard kernel obtained by Gaussian integration by parts, as in the Malliavin--Stein method \cite{NP}. We use the transport identity in Kipp and Milman \cite[Lemma 2.2]{KM}, and we refer to \cite[Remark 2.3]{KM} for its earlier sources. What we add is the estimate of this kernel for even laws. It combines a fourth-power test of the transport identity with a mixed matrix test (Lemma~\ref{lem:mixed}) and a comparison of two centered matrix products (Section~\ref{sec:resolvent}).
+
+We turn to the slicing problem. For an origin-symmetric convex body $K\subset\R^n$ with volume $|K|$ let $U_K$ be the uniform probability law on $K$ and let
+\[
+ L_K=\frac{(\det\Cov(U_K))^{1/(2n)}}{|K|^{1/n}}
+\]
+be its isotropic constant. The sharp form of the slicing problem for such bodies conjectures that the cube is extremal, that is, $L_K\le1/\sqrt{12}$, see \cite[Conjecture 1]{FMS}. Its entropy form \cite[Conjecture 4 ii)]{FMS} conjectures the same inequality with $U_K$ replaced by any even log-concave probability density $f$ and $|K|$ by $e^{h(f)}$, where $h$ is the differential entropy. To treat both together, for an even log-concave probability density $f$ with respect to Lebesgue measure in $\R^n$ put
+\begin{equation}\label{eq:phi}
+ h(f)=-\int f\log f,\qquad
+ \Phi(f)= n\log 12+\log\det\Cov(f)-2h(f).
+\end{equation}
+All logarithms are natural, and $0\log0=0$. Since $h(U_K)=\log|K|$, we have $\Phi(U_K)=2n\log(\sqrt{12}\,L_K)$. The two conjectures thus state that $\Phi(U_K)\le0$ for all $K$ and that $\Phi(f)\le0$ for all $f$. The quantity $\Phi$ is invariant under invertible linear changes of variables and additive under products. The uniform law on any nondegenerate centered interval has $\Phi=0$, and hence so has the uniform law on every centered parallelepiped. We identify densities that agree almost everywhere and use the upper semicontinuous representative. Nonuniform means that the law is not uniform on a convex body.
+
+\begin{theorem}\label{th:lift}
+Let $n\ge1$ and let $f$ be a nonuniform even log-concave probability density on $\R^n$. There is an even log-concave probability density $g$ in dimension $n$ or $n+1$ with $\Phi(g)>\Phi(f)$, where $\Phi$ is defined in \eqref{eq:phi}. More precisely, put
+\[
+ f_t=\frac{f^t}{\int f^t},\quad t>0,\qquad
+ W(x)=-\log f(x)-h(f),
+\]
+using $-\log 0=+\infty$. If $\frac{d}{dt}\Phi(f_t)|_{t=1}\ne0$, one may take $g=f_t$ for $t$ arbitrarily close to one, on the side given by the sign of this derivative. Otherwise, for every sufficiently small $s>0$, one may take $g$ proportional to
+\[
+ f(x)\,\mathbf 1_{\{|y|+s W(x)\le1\}},\qquad (x,y)\in\R^n\times\R .
+\]
+In particular the marginal density of $g$ in $x$ is proportional to $f(x)(1-s W(x))_+$.
+\end{theorem}
+
+Theorem~\ref{th:var} enters in the second case, where the first-order term of $\Phi(g)-\Phi(f)$ in $s$ vanishes. If \eqref{eq:var} is known with a constant $c$ in place of $5.49$, then our proof shows that the coefficient of $s^2$ is at least $(3-c/2)\int W^2f$. This lower bound is positive exactly when $c<6$. The constant $8$ does not suffice for this argument.
+
+\begin{corollary}\label{cor:strict}
+For every nonuniform $f$ as in Theorem~\ref{th:lift}, in each sufficiently large dimension $N$ there exists an origin-symmetric convex body $K_N\subset\R^N$ with $\Phi(U_{K_N})>\Phi(f)$. The proof by passage to the limit gives a threshold that may depend on $f$.
+\end{corollary}
+
+Here $\Phi$ is compared in different dimensions. This is also a comparison in the same dimension $N$, since the product of $f$ with the uniform law on a cube in $\R^{N-n}$ has the same value $\Phi(f)$.
+
+\begin{corollary}\label{cor:cube}
+The following two assertions are equivalent.
+\begin{enumerate}
+\item For every $n\ge1$ and every origin-symmetric convex body $K\subset\R^n$, the uniform probability law $U_K$ satisfies
+\[
+ |K|^2\ge 12^n\det\Cov(U_K),
+\]
+with equality precisely for centered parallelepipeds.
+\item For every $n\ge1$, every even log-concave probability density $f$ on $\R^n$ satisfies $\Phi(f)\le0$, with equality precisely for uniform laws on centered parallelepipeds.
+\end{enumerate}
+\end{corollary}
+
+Fradelizi and Mar\'in Sola \cite[Proposition 5.1]{FMS} proved that the inequality in (1) for all $n$ implies the inequality in (2) for all $n$, by a limit using bodies whose fibers are cubes. Theorem~\ref{th:lift} supplies strictness for nonuniform laws before taking this limit. We prove neither of the two assertions, and we do not claim that they are equivalent in a fixed dimension.
+
+Section~\ref{sec:fixed} strengthens the comparison underlying Corollary~\ref{cor:strict}. Theorem~\ref{th:fixed} gives a quantitative improvement in dimension $n+11$ for every nonuniform density in dimension $n$. Taking products with cubes then gives the same improvement in every higher dimension. In particular Corollary~\ref{cor:lift} transfers both the inequality and the equality statement from the single dimension $n+11$ to dimension $n$.
+
+\section{A matrix estimate for Gaussian transport}
+
+First suppose that the target law $\mu$ has density $e^{-V}$ on $\R^n$ with $V$ smooth and even and
+\begin{equation}\label{eq:condition}
+ 0<\alpha I\preceq D^2V\preceq\beta I,\qquad \beta<\infty.
+\end{equation}
+The final bounds do not depend on $\alpha,\beta$. Let $T=\nabla\phi$ be the optimal quadratic transport from the standard Gaussian law $\gamma$ to $\mu$, and write $J=DT$. Unless otherwise specified, expectations in Sections 2--4 are under $\gamma$. Let $L=\nabla^*\nabla=-\Delta+x\cdot\nabla$ denote the positive Gaussian number operator, applied entrywise, and set
+\[
+ G=(I+L)^{-1}J,\qquad C=\E TT^{\mathsf T},\qquad A=\E J^2 .
+\]
+The adjoint $\nabla^*$ is taken in $L^2(\gamma)$. Uniqueness makes $T$ odd and $J,G$ even. Under \eqref{eq:condition} the standard regularity and contraction results give a smooth map and uniform positive lower and finite upper bounds on $J$ for each law, as in \cite[\S 2, (2.2)]{KM} and the references there. The matrix $G$ is bounded as well, since the resolvent averages Gaussian conditional expectations over correlations in $[0,1]$. To see this, the Mehler operator at correlation $r$ multiplies degree $k$ by $r^k$, whose integral is $1/(1+k)$.
+
+\begin{proposition}\label{prop:stein}
+For every law $\mu$ as above, that is, smooth, even and with \eqref{eq:condition}, and without an isotropy assumption,
+\begin{equation}\label{eq:stein}
+ K:=\E\tr J^2G^2=\E\hs{JG}^2\le \frac{549}{400}\tr C^2.
+\end{equation}
+\end{proposition}
+
+For smooth compactly supported scalar tests $g$ in the identity $\E[T g(T)]=\E[\tau(T)\nabla g(T)]$, the kernel $\tau(T)$ used in Section~4 is the conditional mean of $GJ$ given $T$. Although $GJ$ and $JG$ can differ, they are transposes and have the same Frobenius norm.
+
+A positive scalar dilation multiplies $T,J,G$ by the same factor, so we impose $\hs{A}=1$ in the rest of this section and in Section~\ref{sec:resolvent}. We shall use
+\[
+ Z=\E\sum_i(\partial_iJ)^2,\qquad
+ u=\E\hs{J^2-A}^2,\qquad z=\tr AZ .
+\]
+The matrix $Z$ is positive semidefinite.
+
+\begin{lemma}\label{lem:mixed}
+If $\hs{A}=1$, then
+\[
+ 0\le u\le 8/11,\qquad
+ \frac72 z\le 1+\sqrt{1-11u/8}.
+\]
+\end{lemma}
+\begin{proof}
+Use the transport identity \cite[(2.6)--(2.9)]{KM}
+\begin{equation}\label{eq:ma}
+ I=\Xi\Xi^{\mathsf T}+UU^{\mathsf T}+\nabla^*(J^{-1}\nabla J),
+ \qquad \Xi=J(D^2V(T))^{1/2}.
+\end{equation}
+Here $J^{-1}$ acts on the derivative index. The weighted operator $\nabla^*J^{-1}\nabla$ in this identity differs from the Gaussian number operator $L$ used in the resolvent. At a point choose orthonormal coordinates diagonalizing $J$, with eigenvalues $\lambda_i$. For an ordered triple $i,j,k$ use $a=\lambda_i,b=\lambda_j,c=\lambda_k$ and set
+\[
+ \Theta_{ijk}=\partial_k J_{ij},\qquad
+ U_{i,jk}=\Theta_{ijk}/\sqrt{bc},\qquad l=(b+c)/2 .
+\]
+Thus $UU^{\mathsf T}$ has entries $\tr(J^{-1}\partial_iJ J^{-1}\partial_{i'}J)$ by full symmetry of $\Theta$. All derivatives are taken in fixed coordinates before evaluating in the eigenbasis. Matrix products involving $A$ use its entries in that same basis at the point. Summations over indices always include repetitions.
+
+For completeness, the tests of \eqref{eq:ma} below are legitimate by the cutoff argument of \cite[Appendix A.1]{KM}. Test the trace with a squared smooth cutoff equal to one on the ball of radius $R$ and zero off twice that ball, with gradient bounded by $2/R$. Boundedness of $J,J^{-1}$ lets us absorb the differentiated cutoff term by half the cutoff integral of $\hs{U}^2$ and a constant times $R^{-2}$. Thus $\nabla J$ is square integrable. Test next with the indicated matrix polynomials times the squared cutoff. The boundary terms tend to zero by Cauchy--Schwarz, and all other terms converge by domination.
+
+The constant test gives $\E(UU^{\mathsf T}+\Xi\Xi^{\mathsf T})=I$. The test $J^4$ gives
+\begin{align}
+ 1+u&=\E\hs{J^2\Xi}^2+\E\sum_{ijk} Q(a,b,c)\Theta_{ijk}^2, \label{eq:q}\\
+ Q(a,b,c)&=\frac{a^4}{bc}+\frac{a^3+a^2b+ab^2+b^3}{c}.\notag
+\end{align}
+Indeed the coefficient in the derivative of $J^4$ at entries $i,j$ is $a^3+a^2b+ab^2+b^3$.
+
+Now test with $(AJ^2+J^2 A)/2$. In a Frobenius pairing with a symmetric matrix we can simply use $AJ^2$. With entrywise multipliers on the triple indices indicated in parentheses, this gives
+\begin{equation}\label{eq:mixed}
+ 1=\E\ip{AU}{\big(a^2+a l+(b^2+c^2)/2\big)U}
+       +\E\ip{A\Xi}{J^2\Xi}.
+\end{equation}
+To check the first term, the pairing against $UU^{\mathsf T}$ gives the coefficient $a^2$. The derivative pairing in the eigenbasis is
+\[
+ \sum_{i,j,k,d} \frac{1}{\lambda_k}
+       A_{di}(\lambda_i+\lambda_j)\Theta_{ijk}\Theta_{djk}
+ =\sum_{i,j,k}(AU)_{i,jk}\, b(a+b) U_{i,jk}.
+\]
+Average in $j,k$ to obtain the remaining coefficient in \eqref{eq:mixed}.
+
+We may lower bound $(b^2+c^2)/2$ by $bc$ in the pairing since the difference multiplies only the two contracted slots and $A\succeq0$. We keep the last term of \eqref{eq:mixed} with its sign. Write
+\[
+ D(a,b,c)=\tfrac52bc-a^2-a l,\quad
+ z=\E\ip{AU}{bc\,U},\quad
+ F=\E\sum_{ijk}l^2\Theta_{ijk}^2 .
+\]
+Since $\E(\hs{AU}^2+\hs{A\Xi}^2)=\tr A^2=1$, Cauchy--Schwarz gives
+\begin{align}
+ \tfrac72 z
+ &\le 1+\E\ip{AU}{D U}-\E\ip{A\Xi}{J^2\Xi}\notag\\
+ &\le 1+\left(\E\hs{D U}^2+\E\hs{J^2\Xi}^2\right)^{1/2}. \label{eq:directsum}
+\end{align}
+
+The square in this estimate is controlled by \eqref{eq:q}. Indeed, writing $\sum_{\rm perm}$ for all six permutations, direct expansion gives
+\begin{align*}
+ abc\sum_{\rm perm}\left(Q-\frac{D^2}{bc}-\frac{19}{4}l^2\right)
+   =\frac32\sum_{\rm cyc}a^3(b-c)^2+
+      \frac{29}{8}abc\sum_{\rm cyc}(a-b)^2\ge0.
+\end{align*}
+All functions inside the permutation sum use the permuted arguments, including $l$. By symmetry of $\Theta$ we therefore have
+\[
+ \E\hs{D U}^2+\E\hs{J^2\Xi}^2
+ \le 1+u-\tfrac{19}{4}F .
+\]
+Finally $4F=\E\sum_k\hs{\partial_k(J^2)}^2$ by permutation symmetry. The even Gaussian Poincar\'e inequality gives $4F\ge 2u$, since the centered field $J^2-A$ has no Gaussian degrees below two. Thus the last upper bound is at most $1-11u/8$. This proves the lemma by \eqref{eq:directsum}.
+\end{proof}
+
+\section{The resolvent comparison}\label{sec:resolvent}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stein}]
+Write $B=\E G^2$ and $c_*=\hs{C}$. Let $J_n$ be the projection of $J$ onto total Hermite degree $n$, entry by entry, where in this section $n$ denotes a degree and not the dimension, and put $A_n=\E J_n^2$. These matrices are positive semidefinite, and $A_n=0$ for odd $n$. We have
+\begin{equation}\label{eq:chaos}
+ A=\sum_n A_n,\quad Z=\sum_n n A_n,\quad
+ C=\E JG=\E GJ=\sum_n\frac{A_n}{n+1},\quad
+ B=\sum_n\frac{A_n}{(n+1)^2}.
+\end{equation}
+Indeed $J_n$ is the derivative of the degree $n+1$ part of $T$, and the integrated gradient pairing in degree $n+1$ equals $n+1$ times the ordinary pairing. The resolvent has multiplier $1/(n+1)$.
+
+Set $p=\tr A(A-C)$ and $q=\tr A(C-B)$. Equation~\eqref{eq:chaos} implies
+\begin{equation}\label{eq:pq}
+ c_*\ge 1-p,\qquad 3p\le z,\qquad p^2\le qz,\qquad A-B\succeq4(C-B)\succeq0 .
+\end{equation}
+The first estimate uses $\hs{A}=1$. For the next two use the respective weights $1/(n+1)$, $1/(n+1)^2$ and $1$ of $p,q,z$ in the nonnegative sum with masses $n\tr A A_n$. These masses vanish below degree two. The final inequality follows termwise since $n(n+2)\ge4n$ for every positive even $n$.
+
+We center two matrix products. Write
+\[
+ v=\E\hs{G^2-B}^2,\qquad w=\E\hs{JG-C}^2=K-c_*^2 .
+\]
+Subtracting the means in the pairing of $J^2$ and $G^2$ gives
+\begin{equation}\label{eq:upper}
+ K\le \tr AB+\sqrt{uv}
+ \le 1-p-q+u/6+3v/2 .
+\end{equation}
+To control the last term, use $LG=J-G$ and even Gaussian Poincar\'e again. We obtain
+\begin{align*}
+ \E\tr (J-G)G^3
+ &=\E\sum_i\ip{\partial_iG}{\partial_i(G^3)}
+ \ge \tfrac34\E\sum_i\hs{\partial_i(G^2)}^2\ge \tfrac32 v .
+\end{align*}
+The middle estimate follows in an eigenbasis of $G$ from $s^2+st+t^2\ge 3(s+t)^2/4$. The powers of $G$ are admissible Sobolev tests by its boundedness and square-integrable gradient. Consequently
+\begin{align*}
+ \tfrac52v
+ &\le \E\ip{JG-C}{G^2-B}+\tr[(C-B)B]\\
+ &\le\sqrt{wv}+q-4q^2\le w/4+v+q-4q^2 .
+\end{align*}
+For the first line use $\E\tr G^4=v+\tr B^2$ and trace cyclicity. For the second,
+$\tr[(C-B)(A-B)]\ge4\hs{C-B}^2\ge 4q^2$ by \eqref{eq:pq}.
+Inserting this bound for $3v/2$ into \eqref{eq:upper} cancels $q$ and yields
+\[
+ \tfrac34 w\le 1-p-c_*^2+u/6-4q^2
+ \le p-p^2+u/6-4q^2 .
+\]
+
+Put $x=2(1+\sqrt{1-11u/8})/21$. Lemma~\ref{lem:mixed} and \eqref{eq:pq} give $0\le p\le z/3\le x\le4/21$ and $q\ge p^2/(3x)$. The function
+$t-t^2-4t^4/(9x^2)$ is increasing on $[0,x]$, since its derivative is at least $1-(2+16/9)x>0$. The resulting upper bound for $\frac34w$ is nonnegative because $w\ge0$, so we may divide it by $(1-x)^2\le(1-p)^2\le c_*^2$. Thus with $y=x/(1-x)$ and $u=(168x-882x^2)/11$,
+\[
+ \frac{3w}{4c_*^2}
+ \le \frac{x-13x^2/9+u/6}{(1-x)^2}
+ = \frac{351y-1115y^2}{99}
+ \le \frac{351^2}{4\cdot1115\cdot99}
+ < \frac{447}{1600}.
+\]
+It follows that $K=c_*^2+w\le (549/400)c_*^2$, as required.
+\end{proof}
+
+\section{Quadratic variance}\label{sec:variance}
+
+\begin{proof}[Proof of Theorem~\ref{th:var}]
+For a centered scalar function $b$ in $L^2(\mu)$, define
+\[
+ \|b\|_{H^{-1}(\mu)}=\sup\left\{\int b g\,d\mu:
+ g\in L^2(\mu)\ \text{locally Lipschitz},\ \int|\nabla g|^2\,d\mu\le 1\right\}.
+\]
+The inequality of Barthe and Klartag \cite[Proposition 10]{BK} gives, for log-concave $\mu$ and locally Lipschitz $f$ with $f,\partial_i f$ square integrable and all $\partial_i f$ centered,
+\begin{equation}\label{eq:bk}
+ \Var_\mu(f)\le \sum_i \|\partial_i f\|_{H^{-1}(\mu)}^2 .
+\end{equation}
+
+First take a smooth even target $\mu$ satisfying \eqref{eq:condition} with no normalization. For smooth compactly supported $g$, integration by parts on Gaussian space gives
+\[
+ \E[T\, g(T)]=\E[GJ\,\nabla g(T)] .
+\]
+Indeed the rows of $G$ are $\nabla L^{-1} T_i$ by differentiating the Hermite expansion of the centered $T_i$, and the derivative of $g(T)$ is $J\nabla g(T)$. Thus $GJ$ gives a Stein kernel upon conditioning on $T$. Symmetry of this kernel is unnecessary. For every vector $e$,
+\[
+ \|x\mapsto e^{\mathsf T}x\|_{H^{-1}(\mu)}^2\le \E |JG e|^2 .
+\]
+For this estimate first apply Cauchy--Schwarz to the displayed identity. To pass to the full test class multiply $g$ by smooth cutoffs on expanding balls, then mollify. The cutoff errors tend to zero in the function and gradient norms by square integrability, and on each compact set the smooth positive density is bounded above and away from zero.
+
+For any symmetric orthogonal matrix $D$ the derivatives of $x^{\mathsf T} D x$ are centered by evenness. All required moments exist under \eqref{eq:condition}. By \eqref{eq:bk} and Proposition~\ref{prop:stein},
+\[
+ \Var(T^{\mathsf T} D T)\le 4\sum_i\E |JG D e_i|^2
+ =4K\le 5.49\tr C^2 .
+\]
+Following \cite[\S 2.2]{Let}, take $M$ invertible, $D=\sgn M$ and $\mu$ the law of $|M|^{1/2}X$, where $|M|=(M^2)^{1/2}$. If $X$ is isotropic and satisfies \eqref{eq:condition}, the transformed law satisfies it with possibly different constants, and $C=|M|$. Applying the preceding bound to this law proves \eqref{eq:var}. Continuity in $M$ handles the singular case.
+
+Finally, approximate any even isotropic log-concave law by truncating to centered balls, normalizing, convolving with a centered Gaussian of covariance $\delta I$ and multiplying by $e^{-\epsilon|x|^2}$ with renormalization. Evenness is preserved. The convolution is smooth positive and log-concave, and the Hessian of its negative logarithm is at most $\delta^{-1}I$ by differentiation of the Gaussian kernel, which subtracts a positive semidefinite conditional covariance divided by $\delta^2$. The last multiplication supplies the positive lower bound. Whiten these laws before applying the proved estimate. Moments through order four converge in the successive limits $\epsilon\downarrow0$, $\delta\downarrow0$ and ball radius tending to infinity, by dominated convergence, the Gaussian moments and the finite fourth moments of log-concave laws. The whitening maps converge to the identity in the same limits.
+\end{proof}
+
+\section{Strict improvement for nonuniform densities}
+
+\begin{proof}[Proof of Theorem~\ref{th:lift}]
+A linear change of variables commutes with passing to normalized powers and preserves $W$ in the transformed coordinates, since the two determinant terms cancel. Thus we may work with isotropic $X$ of density $f=e^{-V}/Z$, where $V$ is even, convex and lower semicontinuous with values in $[0,+\infty]$. Choose the additive constant so that $V(0)=0$. Write
+\[
+ W(x)=V(x)-\E V(X),\qquad v=\E W(X)^2,\qquad M=\E[XX^{\mathsf T}W(X)].
+\]
+Here and below expectation is under $f$. Since $f$ is nonuniform, $v>0$. The sets $\{V\le r\}$, $r>0$, are bounded by integrability and convexity. Convexity along rays then gives at least linear growth at infinity, allowing infinite values. In particular polynomial moments of $|X|$ and $V(X)$ with an extra factor $e^{V(X)/2}$ are finite.
+
+For the normalized density $f_t=e^{-tV}/\int e^{-tV}$, differentiating covariance and entropy at $t=1$ gives respectively $-M$ and $-v$. Indeed the mean stays zero and $h(f_t)=t\E_t V+\log\int e^{-tV}$, where $\E_t$ denotes expectation under $f_t$. If $2v-\tr M\ne0$, choosing $t-1$ small with the sign of $2v-\tr M$ strictly increases $\Phi$. We may therefore assume $\tr M=2v$.
+
+For $s>0$ adjoin one coordinate with joint density
+\[
+ g_s(x,y)=\frac{f(x)}{2\E b_s(X)}
+       \mathbf1_{\{|y|+s W(x)\le 1\}},\qquad
+ b_s(x)=(1-sW(x))_+ .
+\]
+This law is even and log-concave by convexity of the defining constraint. Its covariance is block diagonal with blocks
+\[
+ C_s=\frac{\E[XX^{\mathsf T}b_s(X)]}{\E b_s(X)},\qquad
+ \frac{\E b_s(X)^3}{3\E b_s(X)}.
+\]
+The entropy is $\log(2Z\E b_s(X))+\E[V(X)b_s(X)]/\E b_s(X)$. Hence, suppressing the argument $X$,
+\[
+ \Phi(g_s)-\Phi(f)=\log\det C_s+\log\E b_s^3-3\log\E b_s
+                    -2\frac{\E[W b_s]}{\E b_s}.
+\]
+Replacing $b_s$ by $1-sW$ in the polynomial moments costs $o(s^k)$ for every fixed positive $k$ by the exponential integrability above, since the difference is supported on $W>1/s$. Thus $C_s=I-sM+o(s^2)$ and
+\[
+ \Phi(g_s)-\Phi(f)
+ =s(2v-\tr M)+s^2\left(3v-\tfrac12\tr M^2\right)+o(s^2).
+\]
+The linear term vanishes. By Cauchy--Schwarz and Theorem~\ref{th:var},
+\[
+ (\tr M^2)^2
+ =\big(\E[(X^{\mathsf T} M X-\tr M) W]\big)^2
+ \le 5.49\,v\,\tr M^2 .
+\]
+The quadratic coefficient is therefore at least $0.255v>0$. This gives the required strict improvement for sufficiently small positive $s$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:strict}]
+Take the density $g$ given by Theorem~\ref{th:lift}, in dimension $m$, and write $g=e^{-U}/Z'$ with $U$ even, convex and lower semicontinuous, $U(0)=0$. Use the cube construction of \cite[Lemma 5.1 and proof of Proposition 5.1]{FMS}. For each positive integer $k$ let
+\[
+ K_{m+k}=\{(x,z)\in\R^m\times\R^k: U(x)/k+\|z\|_\infty\le1\}.
+\]
+These are origin-symmetric convex bodies. Write $b=(1-U/k)_+$, $Z_k=\int b^k$ and let $\E_k,C_k$ denote expectation and covariance of the probability density $b^k/Z_k$. The volume is $2^k Z_k$, and conditioning on $x$ gives covariance blocks $C_k$ and $(\E_k b^2)I_k/3$ with zero cross covariance. Thus
+\[
+ \Phi(U_{K_{m+k}})=m\log12+\log\det C_k-2\log Z_k+k\log\E_k b^2 .
+\]
+Since $b^k\le e^{-U}$, dominated convergence gives $Z_k\to Z'$, convergence of $C_k$ and convergence of the first two moments of $U$ to those under $g$. As $b=1-U/k$ almost surely under this marginal, $k\log\E_k b^2\to -2\int U g$. Therefore the displayed expression converges to $\Phi(g)>\Phi(f)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cube}]
+The functional statement implies the geometric one by taking uniform laws. Conversely, the geometric inequalities in all dimensions and Corollary~\ref{cor:strict} imply $\Phi(f)<0$ for each nonuniform law. The equality statement for bodies now gives precisely the claimed equality laws.
+\end{proof}
+
+\section{A fixed number of additional dimensions}\label{sec:fixed}
+
+In the limit argument for Corollary~\ref{cor:strict} the number of extra dimensions can depend on the density. We now give a quantitative comparison that uses just eleven. Instead of increasing the dimension of the cube fibers, we vary their width using an independent gamma random variable. Theorem~\ref{th:gamma} relates the average improvement to the information this construction gives about the potential.
+
+We measure the improvement using the gap $G(X)=-\Phi(f)$ when $X$ has density $f$. Thus
+\[
+ G(X)=2h(X)-n\log12-\log\det\Cov(X).
+\]
+For a convex body $B$ put $G(B)=G(U_B)$. Each gap uses the dimension of its argument. In particular the geometric inequality in dimension $N$ means $G(B)\ge0$ for every origin-symmetric convex body $B$ in $\R^N$. In these sections $G$ denotes the gap, distinct from the matrix in the transport argument.
+
+In the rest of the paper $n\ge1$ and $X$ has a full-dimensional even log-concave probability density. Take its upper semicontinuous representative and write $f=e^{-V}/Z$ with $V:\R^n\to[0,\infty]$ even, lower semicontinuous and convex, $V(0)=0$ and $Z=\int e^{-V}$. Put
+\[
+ U=V(X),\qquad m=\E U=h(X)+\log\|f\|_\infty,\qquad
+ v=\Var U=\Var(\log f(X)).
+\]
+Positive sublevels are bounded by integrability and contain a neighborhood of the origin. Convexity gives at least linear growth outside the unit sublevel, allowing the value infinity. In particular all polynomial moments of $X$ and $U$ are finite and $\E e^{sU}<\infty$ for $s<1$.
+
+\begin{theorem}\label{th:fixed}
+There exists an origin-symmetric convex body $B$ in $\R^{n+11}$ such that
+\[
+ G(X)-G(B)\ge c\big(m/n+\log(1+v)\big)
+\]
+with an absolute $c>0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:lift}
+If the geometric inequality holds for all origin-symmetric convex bodies in dimension $n+11$, then $G(X)\ge0$ in dimension $n$, strictly for nonuniform $X$. If in addition the only such bodies attaining equality in dimension $n+11$ are parallelepipeds, then the equality laws in dimension $n$ are precisely the uniform laws on centered parallelepipeds.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{th:fixed} gives the inequality, and $m=0$ forces $V=0$ almost everywhere on the positive set of the density. Thus any equality law is uniform on an origin-symmetric convex body $K$. The product $K\times[-1,1]^{11}$ then has gap zero. Under the additional assumption it is a parallelepiped. Its face over a vertex of the last cube is a translate of $K$, and every face of a parallelepiped is a parallelepiped in its affine span. The converse follows by linear invariance.
+\end{proof}
+
+For integer $k\ge1$ let $R$ be independent of $X$ with density $r^k e^{-r}/k!$ on $r>0$, and put
+\[
+ A_t=R+tU\quad(0\le t\le1),\qquad
+ K(a)=\{(x,\zeta)\in\R^n\times\R^k:V(x)+\|\zeta\|_\infty\le a\}
+ \quad(a>0).
+\]
+These are origin-symmetric convex bodies of the type used in \cite[Lemma 5.1]{FMS}. Let $I(t)=I(X;A_t)=h(A_t)-h(R)$, the mutual information in nats. Conditional on $U$, the observation is independent of $X$, so $I(t)=I(U;A_t)$ as well.
+
+\begin{theorem}\label{th:gamma}
+For every integer $k\ge11$,
+\[
+ G(X)-\E G(K(A_1))\ge I(1)/100 .
+\]
+\end{theorem}
+
+The estimate from Proposition~\ref{prop:stein} and Section~\ref{sec:variance} used below bounds the expected squared Frobenius norm of a Stein kernel. We keep a curvature term when testing a quadratic form together with a function of the residual width. The scalar comparisons that result from this test allow $k$ to be fixed independently of $n$. We do not determine the smallest possible $k$ or establish the geometric conjecture in general. We use $C$ and $c$ for positive absolute constants when not otherwise specified, and $\lesssim$ for bounds up to such a factor.
+
+\section{Conditioning on the noisy potential}\label{sec:path}
+
+We start at $t=0$, where the observation is independent of $X$, and end at $t=1$, where conditioning gives the horizontal marginal of a uniform law on $K(a)$. The variation of the entropy and of both covariance blocks will be compared at the same observation value.
+
+Fix $k\ge3$. Let $f_t$ be the density of $A_t$. For $a>0$ write $\E_a$, $\Var_a$ and $\Cov_a$ for conditional quantities given $A_t=a$, suppressing $t$ from the notation. The joint density of $(X,A_t)$ at $(x,a)$ is
+\begin{equation}\label{eq:jointpath}
+ \frac{e^{-a}}{k! Z}\, e^{-(1-t)V(x)}(a-tV(x))_+^k .
+\end{equation}
+We take this to be zero where $V=+\infty$, also for $t=0,1$. In the conditional law, $R=a-tU>0$ almost surely. The conditional law of $X$ is even and log-concave with positive definite covariance. Put
+\[
+ C=\E_a XX^{\mathsf T},\quad M=\E_a U,\quad r=\E_a R,\quad
+ P=\E_a R^2,\quad w=R/r,\quad S=P/r^2 .
+\]
+Thus $P$ is the raw conditional second moment and $S=\E_a w^2$. Define
+\[
+ u=w-1,\qquad y=1-1/w,\qquad z=\E_a(u-y)=r\E_a(1/R)-1,
+ \qquad d=\E_a u^2=S-1 .
+\]
+Write $Tg=\Cov_a(C^{-1/2}XX^{\mathsf T}C^{-1/2},g)$ for scalar $g$ in conditional $L^2$. Covariance with a matrix is taken entrywise, and $\langle\cdot,\cdot\rangle$ denotes the Frobenius inner product.
+
+\begin{lemma}\label{lem:path}
+Let $\eta\ge0$. For $0<t\le1$ and $a>0$ define
+\begin{equation}\label{eq:bracket}
+ \mathcal B:=2z-\langle Tu,Ty\rangle+
+ \big(2-k(S(1+z)-1)\big)\frac{\Cov_a(w^2,w)}{S^2}
+ .
+\end{equation}
+If $\mathcal B\ge\eta z$ for every $0<t<1$ and $a>0$, then
+\[
+ G(X)-\E G(K(A_1))\ge\eta I(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Throughout, a conditional quantity appearing under the outer expectation is evaluated at $a=A_t$. Consider
+\begin{equation}\label{eq:gapflow}
+ \mathcal G(t)=2I(t)+\E\log\det C-\log\det\Cov(X)
+                   +k\E\log P-2k\E\log R .
+\end{equation}
+At zero $C=\Cov(X)$ and $P=a^2$, so $\mathcal G(0)=0$. At one the conditional density of $X$ is proportional to $(a-V(x))_+^k$. This is the horizontal marginal of $U_{K(a)}$ since the vertical cube above $x$ has half-width $a-V(x)$ on the positive set. The conditional entropy of that cube given $x$ is $k\log(2(a-V(x)))$. The covariance of $U_{K(a)}$ has diagonal blocks $C$ and $(P/3)\Id_k$ and zero mixed block by reflections. Using $h(X\mid A_1)=h(X)-I(1)$ and cancelling the constants gives
+\begin{equation}\label{eq:pathend}
+ \mathcal G(1)=G(X)-\E G(K(A_1)).
+\end{equation}
+
+\medskip
+\noindent\emph{Bounds and continuity.}
+We detail the estimates justifying the endpoint values and subsequent differentiation. Only for these justifications, constants may depend on the density, $k$, $n$ and, for derivatives, a positive lower bound on $t$. Put $q=a-tV(x)$, $\lambda=1-t$ and
+\[
+ N_j(a)=\int_{\{V<\infty\}}e^{-\lambda V}(q_+)^j\,dx .
+\]
+Thus $f_t(a)=e^{-a}N_k(a)/(k!Z)$. For $0\le t\le1$ and $a>0$ we have
+\begin{equation}\label{eq:pathbounds}
+ c_1 a^k\min(a,1)^n\le N_k(a)\le C_1 a^k(1+a)^n .
+\end{equation}
+Indeed the lower bound uses $\min(a/2,1)\{V\le1\}$, where $q\ge a/2$ and $V\le1$. For the upper bound use the integrable factor $e^{-V/2}$ if $t\le1/2$. Otherwise the integration lies in $\{V\le2a\}\subset\max(1,2a)\{V\le1\}$. The same bounds on the numerator of $C$ in any unit direction hold with exponents $n+2$ in place of $n$ on $\min(a,1)$ and $1+a$, since the fixed unit sublevel contains a ball about zero and is bounded.
+
+A further estimate will control inverse widths and matrix derivatives. For $j=1,2$ and $b(x)$ either $1$ or $(e^{\mathsf T}x)^2$ in a fixed unit direction,
+\begin{equation}\label{eq:pathwidth}
+ \int e^{-\lambda V}(q_+)^{k-j}b\,dx
+ \le 2^{n+k+2} a^{-j}\int e^{-\lambda V}(q_+)^k b\,dx .
+\end{equation}
+Here and below the integrals are over the effective domain. To see this, integrate the right-hand integral over the image of $\{q>0\}$ under $x\mapsto x/2$. On this image $q\ge a/2$, the exponential weight only increases, and $b(x/2)\ge b(x)/4$. Bound $(q_+)^{k-j}$ by $a^{k-j}$ on the original set. In particular $\E_a R^{-j}\le C_2 a^{-j}$ and $c_2 a^2\le r^2\le P\le a^2$.
+
+These estimates bound $|\log f_t(a)|$, $|\log\det C|$ and $|\log P|$ by $C_3(1+a+|\log a|)$, uniformly in $t$. Their products with $f_t$ have a common integrable envelope. For fixed $a$ all underlying moments are continuous in $t$ by dominated convergence, using the same two regions as in \eqref{eq:pathbounds}. Thus $I$ and $\mathcal G$ are continuous on $[0,1]$. The entropy chain rule above is legitimate since the joint entropy is $h(X)+h(R)$ by translation in the last variable and the relevant absolute log integrals are finite.
+
+\medskip
+\noindent\emph{Flux identities.}
+Use primes for differentiation in $a$ except on $I(t)$ and $\mathcal G(t)$. For a matrix or scalar $Y$ equal to $XX^{\mathsf T}$ or $R^2$, put $H=\E_a Y$ and $B=\Cov_a(Y,U)$. Since $Y$ stays fixed along each path $A_t=R+tU$,
+\begin{equation}\label{eq:pathflux}
+ \partial_t f_t=-(f_t M)',\qquad
+ \partial_t(f_t H)=-\big(f_t(MH+B)\big)' .
+\end{equation}
+Indeed test against smooth compactly supported functions of $a$ and differentiate their expectations along the paths. In particular the flux for $P$ is $f_t\E_a(UR^2)$. Differentiating in $a$ at fixed $t$ gives a different identity, since $R=a-tU$ in the conditional integrals. From \eqref{eq:jointpath},
+\begin{align}
+ (\log f_t)'&=k\E_a(1/R)-1,\qquad M'=k\Cov_a(U,1/R),\notag\\
+ C'&=k\Cov_a(XX^{\mathsf T},1/R),\qquad
+ P'=2r+k\Cov_a(R^2,1/R).\label{eq:pathscore}
+\end{align}
+
+On each compact time interval in $(0,1)$ these differentiations hold classically for $a>0$ by differentiation of the positive part powers on bounded sublevels. For clarity, $U\le a/t$ on the integration range. Differentiating the unnormalized weight in $t$ inserts $U(1-k/R)$, in $a$ it inserts $k/R$, and for $R^2$ the corresponding explicit derivatives are $-2UR$ and $2R$. Hence \eqref{eq:pathwidth} and the quotient rule give
+\[
+ \begin{aligned}
+ |(\log f_t)'|&\le C_4(1+1/a),&
+ |\partial_t\log f_t|&\le C_4(1+a),\\
+ \|H^{-1/2}H'H^{-1/2}\|_{\mathrm{op}}&\le C_4/a,&
+ \|H^{-1/2}(\partial_t H)H^{-1/2}\|_{\mathrm{op}}&\le C_4(1+a).
+ \end{aligned}
+\]
+For $C$ this follows by bounding each quadratic form relative to the same quadratic form of $C$. For $P$ use $P\ge c_2 a^2$. Also $\|H^{-1/2}BH^{-1/2}\|_{\mathrm{op}}\le a/t$ by positivity of $Y$. These bounds and \eqref{eq:pathbounds} allow differentiation inside the integrals in \eqref{eq:gapflow}. They also make the boundary terms $f_t M$ times the logarithms and $f_t\tr(H^{-1}B)$ vanish at both ends of the half-line.
+
+Integrating by parts in \eqref{eq:pathflux} gives
+\[
+ I'(t)=-\int_0^\infty M f_t'\,da=\E M',\qquad
+ t I'(t)=k\E z ,
+\]
+where $tU=a-R$ in \eqref{eq:pathscore}. For either conditional moment,
+\begin{align*}
+ \frac{d}{dt}\int_0^\infty f_t\log\det H\,da
+ &=\int_0^\infty f_t M\tr(H^{-1}H')\,da
+   +\int_0^\infty f_t\tr(H^{-1}\partial_t H)\,da\\
+ &=-\int_0^\infty\tr\big(H^{-1}(f_t B)'\big)\,da\\
+ &=-\E\tr(H^{-1}H'H^{-1}B).
+\end{align*}
+The second line uses $f_t\partial_t H=-f_t M H'-(f_t B)'$. Scalar quantities use the same formula in dimension one.
+
+\medskip
+\noindent\emph{The combined derivative.}
+For $H=C$ the last formula, multiplied by $t$, gives $-k\E\langle Tu,Ty\rangle$ since $tU=a-r(1+u)$ and $1/R=(1-y)/r$ in the conditional law. For the vertical term we have
+\[
+ P=r^2 S,\quad P'=r\big(2-k(S(1+z)-1)\big),\quad
+ t\Cov_a(R^2,U)=-r^3\Cov_a(w^2,w).
+\]
+Inserting these into \eqref{eq:gapflow} gives
+\[
+ t\mathcal G'(t)=k\E\mathcal B\ge\eta k\E z=\eta t I'(t) .
+\]
+Thus $\mathcal G-\eta I$ is nondecreasing. Continuity at both endpoints and \eqref{eq:pathend} prove the lemma.
+\end{proof}
+
+\section{Curvature of the conditional potential}
+
+Fix $k\ge3$, $0<t\le1$ and $a>0$. In the law conditional on $A_t=a$ we have $R=a-tV(X)$.
+Put $Y=C^{-1/2}X$ and $\gamma=5.49$. Recall that $Tg=\Cov_a(YY^{\mathsf T},g)$.
+We first prove a variance inequality in which the two summands on the right
+come from different terms of the integrated Bochner identity.
+
+\begin{lemma}\label{lem:curvature}
+For any real symmetric matrix $\Lambda\in\R^{n\times n}$ and any linear combination $F$ of
+$1,w,1/w$, with $w=R/r$ and $r=\E_a R$, we have
+\begin{equation}\label{eq:mixvar}
+ \Var_a(Y^{\mathsf T}\Lambda Y+F(w))
+ \le \gamma\tr \Lambda^2+\frac1k\E_a[(wF'(w))^2].
+\end{equation}
+Consequently, for any $g$ in conditional $L^2$ and every such $F$,
+\begin{equation}\label{eq:mixdual}
+ \frac{\|Tg\|_F^2}{\gamma}
+ \le \Var_a g-k\big(2\Cov_a(g,F(w))-\E_a[(wF'(w))^2]\big).
+\end{equation}
+\end{lemma}
+
+For $F=0$, \eqref{eq:mixvar} is Theorem~\ref{th:var} applied to the whitened conditional law. The pairing with $L\phi$ below follows Barthe and Klartag \cite[proof of Proposition~10]{BK}, and the change of variables follows Letwin \cite[\S2.2]{Let}. We retain the curvature term in the Bochner identity to control the additional function of the width.
+
+\begin{proof}
+First work with a smooth even density proportional to $e^{-W}$ on $\R^n$
+whose potential Hessian is bounded above and below by positive multiples
+of the identity. Use its own covariance for whitening. Let $w$ be a smooth
+scalar function, and let $F$ be smooth and constant on $(-\infty,\epsilon]$
+for some $\epsilon>0$, with $F(w)$ and $wF'(w)$ square integrable. Assume
+\begin{equation}\label{eq:rankone}
+ D^2 W\succeq k\,\nabla\log w\otimes\nabla\log w
+ \qquad\text{where }F'(w)\ne0\text{ (hence }w>\epsilon\text{)} .
+\end{equation}
+We write $\E$ for expectation in this smooth case.
+
+For invertible $\Lambda$ change coordinates to $b=|\Lambda|^{1/2}Y$, where
+$|\Lambda|=(\Lambda^2)^{1/2}$. The covariance becomes $|\Lambda|$ and the quadratic becomes
+$Q(b)=b^{\mathsf T}D b$ with $D=\operatorname{sgn}\Lambda$ symmetric orthogonal.
+The Hessian bounds and \eqref{eq:rankone} persist in these coordinates,
+with possibly different Hessian bounds. Continue to denote the potential
+and the scalar function by $W$ and $w$.
+By Proposition~\ref{prop:stein} and Section~\ref{sec:variance}, the law of $b$ admits a
+matrix field $\tau$ satisfying, for smooth compactly supported $q$,
+\[
+ \E[b\,q(b)]=\E[\tau(b)\nabla q(b)],\qquad
+ 4\E\|\tau(b)\|_F^2\le\gamma\tr \Lambda^2 .
+\]
+Indeed the field there is the conditional mean of a matrix product
+whose expected squared Frobenius norm is at most
+$(549/400)\tr(|\Lambda|^2)$.
+
+Let $L=-\Delta+\nabla W\cdot\nabla$ in the $b$ coordinates.
+For $\phi\in C_c^\infty(\R^n)$ apply the preceding identity to
+each $\partial_i\phi$. Since $\nabla Q=2Db$, this gives
+\[
+ |\E[Q L\phi]|=|\E[\nabla Q\cdot\nabla\phi]|
+ \le (\gamma\tr \Lambda^2)^{1/2}\big(\E\|D^2\phi\|_F^2\big)^{1/2}.
+\]
+On the other hand \eqref{eq:rankone} gives
+\[
+ |\E[F(w)L\phi]|
+ \le \big(\E[(wF'(w))^2]/k\big)^{1/2}
+      \big(\E\langle D^2W\nabla\phi,\nabla\phi\rangle\big)^{1/2}.
+\]
+Adding the estimates and applying Cauchy--Schwarz proves the desired
+bound on pairing with $L\phi$, since two integrations by parts give
+\[
+ \E[(L\phi)^2]=\E\|D^2\phi\|_F^2+
+                \E\langle D^2W\nabla\phi,\nabla\phi\rangle .
+\]
+The range of $L$ on these tests is dense in centered $L^2$. To see this, take a function $q$ orthogonal to the range. It solves $\operatorname{div}(e^{-W}\nabla q)=0$
+in distributions and hence is smooth by local elliptic regularity.
+Testing against $q\eta^2$ gives
+$\E[\eta^2|\nabla q|^2]\le4\E[q^2|\nabla\eta|^2]$.
+Cutoffs $\eta$ equal to one on expanding balls with gradients tending
+uniformly to zero show that $q$ is constant. This proves
+\eqref{eq:mixvar} for the smooth law, with singular matrices included
+by continuity.
+
+We now approximate the conditional law. Keep $r$ fixed at the conditional
+mean of $R$ in the desired law. Take smooth nonnegative even convex $V_j$
+with bounded Hessian, converging pointwise to $V$ including infinite
+values, with $V_j(x)\ge b_0|x|-b_1$ for fixed $b_0>0$ and $b_1$.
+For instance, take the infimum over $y$ of
+$V(y)+j|x-y|^2/2$ and convolve with a smooth even compactly supported
+probability kernel small enough that the error is at most $1/j$ on
+the ball of radius $j$. The infima increase to $V$ by lower
+semicontinuity. They are convex, become concave after subtracting
+$j|x|^2/2$, and inherit a uniform linear lower bound by minimizing
+against the quadratic.
+
+Choose a smooth convex decreasing $\psi_j$ agreeing with $-\log s$
+for $s\ge2/j$ and affine for $s\le1/j$. This is obtained by cutting
+off the second derivative between $1/j$ and $2/j$ and integrating
+back from $2/j$. Set
+\[
+ R_j=a-tV_j,\qquad w_j=R_j/r,\qquad
+ W_j=(1-t)V_j+k\psi_j(R_j)+|x|^2/j .
+\]
+The Hessian of $W_j$ has the required bounds, since
+$\nabla V_j$ is bounded on $\{R_j\ge1/j\}$ and the last summand
+supplies a positive lower bound. For $F$ constant on
+$(-\infty,\epsilon]$, condition \eqref{eq:rankone} holds for $w_j,W_j$
+once $2/j<r\epsilon$. The unnormalized densities converge to
+$e^{-(1-t)V}(a-tV)_+^k$ on the effective domain and to zero elsewhere.
+The tangent to $\psi_j$ at $a$ for large $j$ provides an integrable
+exponential upper bound uniform in $j$, also after multiplication
+by any fixed polynomial. Thus all moments needed for whitening and
+\eqref{eq:mixvar} converge. Finally, for the stated $F$, replace the
+argument below $2\epsilon$ by a smooth positive function comparable to
+$\epsilon$ there, constant below $\epsilon$ and with uniformly bounded
+derivative. On $0<w\le a/r$ the resulting values and
+weighted derivatives $wF'(w)$ are bounded by a constant times $1+1/w$.
+Its square is integrable by the power $k$ in the density and boundedness
+of the sublevel $\{V\le a/t\}$. Dominated convergence proves
+\eqref{eq:mixvar}.
+
+To obtain \eqref{eq:mixdual}, expand the nonnegative variance of
+$g-Y^{\mathsf T}\Lambda Y-kF(w)$ and apply \eqref{eq:mixvar} with $kF$.
+Take $\Lambda=Tg/\gamma$.
+\end{proof}
+
+\section{The pointwise estimate}
+
+\begin{proposition}\label{prop:point}
+For $k\ge11$ the conditional expression $\mathcal B$ in
+\eqref{eq:bracket} satisfies $\mathcal B\ge z/100$ for every
+$0<t\le1$ and $a>0$.
+\end{proposition}
+
+\begin{proof}
+Write $H=u-y=u^2/w$, so $z=\E_a H=\Cov_a(u,y)$.
+If $z=0$ the assertion follows from $w=1$ almost surely.
+For $z>0$ define
+\[
+ p=kz,\qquad x=d/z,\qquad A=\Var_a H/z,\qquad
+ s=\frac{\Cov_a(w^2,w)}{z S^2}.
+\]
+Here $d=\E_a u^2$ and $S=1+d$. In these variables,
+\begin{equation}\label{eq:bscaled}
+ \frac{\mathcal B}{z}=2-\frac{\langle Tu,Ty\rangle}{z}
+                      +(2-p(S+x))s .
+\end{equation}
+
+\paragraph{Scalar bounds.}
+For $j>0$ put $P_j(a)=\int e^{-(1-t)V}(a-tV)_+^j\,dx$,
+integrating over the effective domain of $V$. These functions are
+log-concave by Pr\'ekopa's theorem. Since $P_j'=jP_{j-1}$ for $j>1$,
+the second derivatives of $\log P_{k+1}$ and $\log P_{k+2}$ give
+\[
+ 1+z=\frac{P_{k+1}P_{k-1}}{P_k^2}\le\frac{k+1}{k},
+ \qquad S=\frac{P_{k+2}P_k}{P_{k+1}^2}\le\frac{k+2}{k+1}.
+\]
+In particular $p\le1$, $(k+1)d\le1$ and $p(S+x)=pS+kd\le2$.
+We have $\E_a[uH]=d-z$, so Cauchy--Schwarz gives
+$\Var_a H\ge(d-z)^2/d$ and
+$\E_a[u^2H]\ge(d-z)^2/z$. The identity $u^3=uH+u^2H$ now yields
+\[
+ s=\frac{2d+\E_a u^3}{z S^2}\ge\frac{x(1+x)}{S^2}.
+\]
+Apply \eqref{eq:mixvar} with $\Lambda=0$ to $H$. Since $wH'=u+y$,
+\[
+ kAz\le\E_a[(u+y)^2]=4z+Az+z^2 .
+\]
+Thus
+\begin{equation}\label{eq:scalarbounds}
+ \frac{(1-x)^2}{x}\le A\le \frac{4+z}{k-1}\le\frac9{22},
+ \qquad x>\tfrac12,\quad S\le\tfrac{13}{12}.
+\end{equation}
+
+\paragraph{The two terms in the scalar test.}
+Put $g=(u+y)/2$. Polarization gives
+$\langle Tu,Ty\rangle\le\|Tg\|_F^2$. We use
+\eqref{eq:mixdual} with
+\[
+ F=\alpha u-\beta H,\qquad
+ \alpha=\frac{z(1+x)}{2S},\qquad \beta=\frac{11}{k}\lambda ,
+ \qquad 0\le\lambda\le\tfrac16 .
+\]
+The term in $u$ controls the overall change of scale. The term in $H$
+accounts for the difference between the width and its reciprocal.
+Directly from $g=u-H/2$,
+\[
+ \Var_a g=z(1+A/4),\qquad
+ \Cov_a(g,u)=z(1+x)/2,\qquad
+ \Cov_a(g,H)=z(x-1-A/2).
+\]
+Moreover $wF'=\alpha w-\beta(u+y)$ and $\E_a[w(u+y)]=d$. Put
+\[
+ J=\frac{k}{z}\big(2\Cov_a(g,F)-\E_a[(wF')^2]\big).
+\]
+Then
+\begin{align*}
+ J
+ &=\frac{p(1+x)^2}{4S}
+ +11\lambda\left(2(1-x)+A+\frac{d(1+x)}S-\beta(4+A+z)\right)\\
+ &\ge\frac{p(1+x)^2}{4S}
+ +11\lambda\big(2(1-x)+A-\lambda(4+A)\big).
+\end{align*}
+Indeed $\beta\le\lambda\le x(1+x)/S$ by \eqref{eq:scalarbounds}.
+Combining this with \eqref{eq:bscaled} and using $S+x\le S(1+x)$ gives
+\begin{align}
+ \frac{\mathcal B}{z}
+ &\ge 2-\gamma+\frac{2x(1+x)}{S^2}
+ +\frac{p(1+x)^2}{S}(\gamma/4-x)+\gamma D_\lambda ,
+ \label{eq:pointlower}\\
+ D_\lambda&=11\lambda\big(2(1-x)+A-\lambda(4+A)\big)-A/4 .
+ \notag
+\end{align}
+
+\paragraph{Numerical bounds.}
+For $x\le9/8$ the two terms in \eqref{eq:pointlower} involving $S$
+together give at least $2x(1+x)$. Indeed $S^{-2}\ge1-2d$ and
+\[
+ \frac{p(1+x)^2}{S}(\gamma/4-x)
+ \ge \frac{4kd}{S}(\gamma/4-9/8)>10d>4dx(1+x).
+\]
+If $x\le9/10$, take $\lambda=(1-x)/(2(1+x))$, which lies in
+$[1/38,1/6]$. The coefficient $11\lambda(1-\lambda)-1/4$ of $A$
+is positive, so insertion of the lower bound in
+\eqref{eq:scalarbounds} gives $D_\lambda\ge(10/4)(1-x)^2/x$.
+Writing $q=1-x$, we obtain
+\[
+ x(\mathcal B/z-.01)\ge .5-6.5q+21.725q^2-2q^3>0 .
+\]
+For $q\le1/4$ replacing $21.725-2q$ by $21.225$ gives a quadratic
+with negative discriminant. For $1/4\le q\le1/2$ use $20.725$ instead.
+The resulting quadratic is positive and increasing from $1/4$.
+If $9/10\le x\le9/8$, take $\lambda=1/40$. Again the coefficient
+of $A$ is positive. Thus
+\[
+ \mathcal B/z\ge 2-\gamma+2x(1+x)
+                 +\gamma\big(.55(1-x)-.0275\big)>.07
+\]
+by monotonicity and evaluation at $9/10$.
+
+For $x\ge9/8$ take $\lambda=0$. Now $\gamma(1+A/4)<6.06$.
+Up to $x=\gamma/4$ the two terms involving $S$ together give at least
+$2(9/8)(17/8)(12/13)^2>4.07$. For $x\ge\gamma/4$ use $p\le1/x$
+to bound their sum below by
+\[
+ \frac{1+x}{S}\left((2/S-1)x+\gamma/4-1+\gamma/(4x)\right)>4.07 ,
+\]
+using $2/S-1\ge11/13$ and the arithmetic--geometric mean inequality.
+This proves the assertion in all cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gamma}]
+Apply Lemma~\ref{lem:path} with $\eta=1/100$ using Proposition~\ref{prop:point}.
+\end{proof}
+
+\section{A quantitative improvement}
+
+The observation alone gives a logarithmic gain in the variance of the potential. For nearly uniform laws this variance can be much smaller than $m/n$. In that case we also compare with an $n$-dimensional body.
+
+\begin{lemma}\label{lem:signal}
+For $k=11$ we have $I(1)\ge c\log(1+v)$ with an absolute constant $c>0$.
+\end{lemma}
+
+\begin{proof}
+Put $W=U-m$. We first show
+\begin{equation}\label{eq:fourth}
+ \E W^4\le C v(1+v).
+\end{equation}
+Let $T=U+E$, with $E$ an independent exponential of mean one. Its density on $s>0$ is $e^{-s}F(s)/Z$, where $F(s)=|\{V\le s\}|$. This follows by conditioning on $X$. The density is log-concave by Brunn--Minkowski. If $v\ge1$, the centered fourth moment of $T$ is at most $C(v+1)^2$. Indeed the two tails of a log-concave density are log-concave by Pr\'ekopa's theorem. At two standard deviations on either side of the mean, the upper tail is at most $1/4$ on the right and at least $3/4$ on the left. Extrapolating the logarithmic secant gives exponential decay on the right in standard deviation units, and the reflected argument does the same on the left. Subtracting $E-1$ from the centered variable proves \eqref{eq:fourth} in this range.
+
+If $0<v<1$, the distribution function of $W$ is log-concave by Pr\'ekopa's theorem applied to the density of $X$ on the convex constraint $V(x)\le m+s$. Its values at $-8$ and $2$ are at most $v/64$ and at least $3/4$, respectively. Thus $\Prb(W<-8-u)\le (v/64)e^{-u/5}$ for $u\ge0$. To control the upper tail, the density of $U$ on $(0,\infty)$ divided by that of $T$ equals $F'/F$, a nonincreasing function up to null sets. Indeed $F^{1/n}$ is concave and locally absolutely continuous there. Hence, conditional on exceeding $m+8$, the excess of $U$ is stochastically dominated by the corresponding excess of $T$, by the negative covariance of the decreasing likelihood ratio with each upper tail indicator. We may omit this argument if $U$ has zero mass there. The tail probability of $T$ is at most $2/49$ at $m+8$ and at least $1/2$ at $m-1$ by Chebyshev. The same logarithmic secant argument bounds the conditional excess tail by $e^{-u/5}$. Since $\Prb(W>8)\le v/64$, this gives the required fourth moment on both tails. Use $W^4\le64 W^2$ elsewhere. The case $v=0$ is immediate.
+
+Write $P$ for the joint law of $(U,A_1)$ and $Q$ for the product of their marginals. For $g=(U-m)(A_1-\E A_1)$ independence of $U,R$ gives
+\[
+ \E_P g-\E_Q g=v,\qquad \E_P g^2+\E_Q g^2=\E W^4+24v+v^2 .
+\]
+Write $p,q$ for the densities with respect to $P+Q$. Factor $p-q$ as the product of the sum and the difference of square roots. Cauchy--Schwarz and \eqref{eq:fourth} give
+\[
+ v^2\le C v(1+v)\int(\sqrt p-\sqrt q)^2\,d(P+Q)
+ \le C v(1+v) I(1).
+\]
+The final step uses $-\log u\ge 1-u$ at $u=\sqrt{q/p}$ and $I(1)=D(P\Vert Q)$, the relative entropy. Thus $I(1)\gtrsim v/(1+v)$.
+
+Finally $A_1$ has a log-concave density by integrating $e^{-a}(a-V(x))_+^{11}$ in $x$. For a real log-concave density of maximum $M$, its value at distance $3/M$ on either side of a mode is at most $M/2$, by integration over the intervening interval. Continuing each logarithmic secant bounds the variance by $C/M^2$. Since the entropy is at least $-\log M$, this gives
+\[
+ I(1)=h(A_1)-h(R)\ge \tfrac12\log(v+12)-C
+\]
+with $k$ fixed at eleven. For all sufficiently large $v$ this gives the desired bound. On the remaining bounded interval use $v/(1+v)$.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+If $v\le m/64$, some origin-symmetric convex body $L\subset\R^n$ satisfies $G(X)-G(L)\ge m/(n+3)$.
+\end{lemma}
+
+\begin{proof}
+On the positive half-line the density of $U$ has the form $s^{n-1} e^{-s}q(s)$ with $q$ nonnegative and nonincreasing. Indeed in each unit direction the level radius $r(s)$ of $\{V\le s\}$ is nondecreasing and concave. Its contribution to $q$ is proportional to $(r(s)/s)^{n-1}r'(s)$, nonincreasing almost everywhere, by differentiating the radial volume. A flat core may give an atom at zero.
+
+For any $b\in\R$ integrate the derivative of $s^n e^{-s}(s-b)^2$ against $q(s)$ to obtain
+\[
+ \E[U(U-b)^2]\le n\,\E[(U-b)^2]+2\E[U(U-b)] .
+\]
+Indeed the integral is nonnegative since each positive superlevel of $q$ is an initial interval and the differentiated function has nonnegative endpoint value. Fubini applies by the finite moments, and adding the atom at zero only increases the right side. Taking $b=m$ gives $\E[U(U-m)^2]\le(n+2)v$. Taking the same derivative argument with $s^n e^{-s}$ gives $m\le n$.
+
+Put $H(t)=\log\E e^{tU}$, defined for $t<1$. Apply the centered estimate to the potential $(1-t)V$ under its own normalized law. Since $H'''$ is the third centered moment of $U$ in that law,
+\[
+ H'''(t)\le\big((n+2)/(1-t)-H'(t)\big) H''(t) .
+\]
+Since $H'(t)\ge0$, integration on $0\le t\le s_0=2/(n+3)$ gives
+\[
+ H''(t)\le (1-t)^{-n-2}v\le e^{2(n+2)/(n+1)}v\le32v .
+\]
+
+Set $p=n+2$ and let $L$ be Ball's body \cite[Theorem~5]{Ball} with radial function
+\[
+ \rho_L(\theta)^p=p\int_0^\infty r^{p-1}e^{-V(r\theta)}\,dr\qquad (|\theta|=1).
+\]
+It is an origin-symmetric convex body. The unnormalized second moment matrices of $L$ and $e^{-V}$ agree by polar integration. Consequently
+\[
+ G(X)-G(L)=2m-p\log(|L|/Z).
+\]
+To compare volumes define $A(x)=p\int_0^1 u^{p-1}e^{-V(ux)}\,du$. On each ray, differentiation at almost every $r>0$ gives
+\[
+ \frac{d}{dr}\left(\frac{(r^p A(r\theta))^{n/p}}{n}\right)
+ =r^{n-1}e^{-V(r\theta)}A(r\theta)^{-2/p}.
+\]
+The formula follows by writing the inner integral with upper limit $r$. Integrate first on compact intervals, then pass to the endpoints by monotonicity. Thus $|L|/Z=\E A(X)^{-2/p}$. Jensen and convexity yield $-\log A(x)\le p V(x)/(p+1)$ on the support. Therefore
+\[
+ G(X)-G(L)\ge 2m-pH(s_0)
+ \ge\frac{2}{p+1}\left(m-32\frac{p}{p+1}v\right)
+ \ge\frac{m}{p+1}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Theorem~\ref{th:gamma} and Lemma~\ref{lem:signal} give a choice of $K(a)$ with improvement at least $c\log(1+v)$ in dimension $n+11$. For $v\ge m/64$ this controls $m/n$ as well, since $\log(1+v)\ge v/(1+v)$ and $m\le n$. Otherwise use also $L\times[-1,1]^{11}$ from Lemma~\ref{lem:small}, which has gap $G(L)$. Choose the body with larger improvement. The maximum of two nonnegative quantities bounds half their sum.
+\end{proof}
+
+\section{Two scales for the improvement}
+
+If the geometric conjecture holds, then every improvement in Theorem~\ref{th:fixed} is bounded above by $G(X)$. The following examples describe what this would imply about the two terms in the theorem. Their calculations are unconditional.
+
+On $Q=[-1,1]^n$ put $V(x)=\epsilon\|x\|_\infty$ and put $V=+\infty$ outside. In fixed dimension as $\epsilon\downarrow0$, $v=O(\epsilon^2)$ and $m/\epsilon\to n/(n+1)$. Indeed under $U_Q$ the variable $r=\|x\|_\infty$ has moments $\E_0 r^j=n/(n+j)$ for $j\ge0$. Given $r$, the point divided by $r$ is uniform on a uniformly chosen face by polar integration on the cube cones. Thus $\E_0[3|x|^2\mid r]=(n+2)r^2$. The entropy derivative at zero vanishes by differentiating $\log Z+\epsilon\E r$. Differentiation of the covariance determinant at covariance $\Id_n/3$ gives
+\[
+ \lim_{\epsilon\downarrow0} G(X)/\epsilon
+ =\Cov_0(3|x|^2,r)=\frac{2n}{(n+1)(n+3)} .
+\]
+Consequently $G(X)/m\to2/(n+3)$. Under the geometric conjecture the order $1/n$ on the first term cannot be increased uniformly in dimension.
+
+For $V(x)=\|x\|_\infty$ on all of $\R^n$, integration on the same rays gives $Z=2^n n!$ and $U$ is gamma of shape $n$ and rate one. In particular $m=v=n$. Reflection and permutation invariance, together with the same conditional second moment, give $\Cov(X)=(n+1)(n+2)\Id_n/3$. Stirling's formula yields
+\[
+ G(X)=2\log(n!)+2n-n\log((n+1)(n+2))=\log n+O(1).
+\]
+Under the same geometric assumption no uniform lower bound on the improvement can grow faster than logarithmically in $v$ as $v$ tends to infinity.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ball} K.~Ball, \emph{Logarithmically concave functions and sections of convex sets in $\R^n$}, Studia Math. \textbf{88} (1988), 69--84.
+
+\bibitem{BK} F. Barthe and B. Klartag,
+\emph{Spectral gaps, symmetries and log-concave perturbations},
+Bull. Hellenic Math. Soc. \textbf{64} (2020), 1--31, \href{https://arxiv.org/abs/1907.01823}{arXiv:1907.01823}.
+
+\bibitem{FMS} M. Fradelizi and F. Mar\'in Sola,
+\emph{Entropy, slicing problem and functional Mahler's conjecture},
+Indiana Univ. Math. J. \textbf{75} (2026), no. 3, 825--843, \href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406}.
+
+\bibitem{KM} C. Kipp and E. Milman,
+\emph{A simple proof of the Slicing Theorem via Gaussian transport},
+preprint (2026), \href{https://arxiv.org/abs/2611.41211}{arXiv:2611.41211}.
+
+\bibitem{Let} B. Letwin,
+\emph{The KLS constant is $O(\log^{1/4}n)$},
+preprint (2026), \href{https://arxiv.org/abs/2607.24164}{arXiv:2607.24164}.
+
+\bibitem{NP} I. Nourdin and G. Peccati,
+\emph{Stein's method on Wiener chaos},
+Probab. Theory Related Fields \textbf{145} (2009), 75--118, \href{https://arxiv.org/abs/0712.2940}{arXiv:0712.2940}.
+\end{thebibliography}
+\end{document}
